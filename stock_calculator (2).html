@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stock Calculator Pro</title>
+<style>
+:root{--ink:#17233b;--muted:#72809a;--line:#e5eaf3;--blue:#315bea;--cyan:#18b8c9;--green:#0c9b70;--red:#df5264;--bg:#f2f5fb;--surface:#fff;--soft:#f7f9fd;--input:#fbfcff;--shadow:#1b31500b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#edf3ff 0%,#f7f9fd 48%,#eaf8f7 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding:28px 15px}
+.app{max-width:900px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#315bea,#18b8c9);display:grid;place-items:center;color:#fff;font-size:23px;box-shadow:0 8px 20px #315bea35}.brand h1{font-size:24px;margin:0;letter-spacing:-.7px}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.live{background:#e2f8ef;color:#07835e;border:1px solid #c8efdf;padding:8px 11px;border-radius:30px;font-size:11px;font-weight:750}
+.layout{display:grid;grid-template-columns:1.02fr .98fr;gap:16px;align-items:start}.card{background:#fff;border:1px solid #e5eaf3;border-radius:18px;padding:19px;box-shadow:0 8px 26px #1b31500b;margin-bottom:15px}.card h2{font-size:15px;margin:0 0 15px;display:flex;align-items:center;gap:9px}.num{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:#edf2ff;color:#315bea;font-size:11px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{margin-bottom:12px}label{display:block;font-size:12px;font-weight:650;color:#71809a;margin:0 0 6px}input{width:100%;height:43px;border:1px solid #dfe5ef;border-radius:10px;padding:0 11px;background:#fbfcff;color:var(--ink);font-size:15px;font-weight:650;outline:0;transition:.2s}input:focus{border-color:#6683f0;box-shadow:0 0 0 3px #6683f01c;background:#fff}
+.toggleline{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#f5f7ff;border:1px solid #e7ebff;border-radius:12px;font-size:13px;font-weight:700}.switch{position:relative;width:42px;height:24px}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;inset:0;border-radius:30px;background:#cbd3e1;cursor:pointer;transition:.2s}.slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s;box-shadow:0 2px 4px #0002}.switch input:checked+.slider{background:var(--blue)}.switch input:checked+.slider:before{transform:translateX(18px)}
+.addbox{margin-top:12px;padding:13px;border:1px dashed #9caff8;background:#f8f9ff;border-radius:12px}.hidden{display:none}.hero{background:linear-gradient(120deg,#263f9e,#315bea 60%,#18aebd);color:white;border-radius:16px;padding:18px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff24;border-radius:50%;right:-45px;top:-65px;box-shadow:0 0 0 20px #ffffff0b,0 0 0 40px #ffffff08}.hero small{font-size:11px;color:#dbe5ff}.hero strong{display:block;font-size:30px;letter-spacing:-1px;margin:7px 0}.hero .pct{display:inline-block;border-radius:20px;padding:5px 9px;background:#ffffff24;font-size:11px;font-weight:750}.hero.loss{background:linear-gradient(120deg,#9e2947,#d94e66)}.summarygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.metric{background:#f7f9fd;border:1px solid #edf0f6;border-radius:12px;padding:12px}.metric span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.metric b{font-size:14px}.sectionline{height:1px;background:var(--line);margin:15px 0}.rows{display:grid;gap:12px}.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}.row span{color:var(--muted)}.row b{text-align:right;font-variant-numeric:tabular-nums}.green{color:var(--green)}.red{color:var(--red)}.bep{padding:13px;border-radius:12px;background:linear-gradient(110deg,#eafaf4,#effbf9);border:1px solid #d7f3e7}.bep span{display:block;color:#39856d;font-size:11px}.bep b{display:block;color:#087e5b;font-size:22px;margin-top:4px}.targetresult{background:#f5f7ff;border:1px solid #e7ebff;padding:13px;border-radius:12px;margin-top:10px}.feehead{display:flex;align-items:center;justify-content:space-between}.feehead small{color:var(--muted);font-size:10px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:10px;padding:11px 15px;font-weight:750;font-size:12px;cursor:pointer;transition:.2s}.primary{background:linear-gradient(110deg,#315bea,#5676ef);color:white;box-shadow:0 5px 13px #315bea30}.secondary{background:#eef2f8;color:#46546b}.primary:hover,button:hover{transform:translateY(-1px);filter:brightness(1.02)}.note{font-size:11px;color:#8a95a8;line-height:1.6;margin:12px 0 0}.footer{text-align:center;color:#8a95a8;font-size:10px;padding:8px}
+
+body.dark{--ink:#edf2ff;--muted:#9aa8c2;--line:#303b52;--bg:#101827;--surface:#192438;--soft:#202d43;--input:#142035;--shadow:#0005;background:radial-gradient(ellipse at top left,#1d3154 0%,#111b2c 48%,#101827 100%);color:var(--ink)}
+body.dark .card{background:var(--surface);border-color:#2c3950;box-shadow:0 8px 26px #0002}
+body.dark input{background:var(--input);border-color:#35435b;color:var(--ink)}
+body.dark input:focus{background:#18263c;border-color:#7893ff}
+body.dark .toggleline{background:#202d43;border-color:#35435b}
+body.dark .addbox{background:#1c2940;border-color:#5269aa}
+body.dark .metric{background:#202d43;border-color:#303d54}
+body.dark .sectionline{background:#303b52}
+body.dark .targetresult{background:#202b47;border-color:#35436a}
+body.dark .secondary{background:#2a3850;color:#e6edff}
+body.dark .note,body.dark .footer{color:#9aa8c2}
+body.dark .bep{background:linear-gradient(110deg,#15382f,#183b3b);border-color:#245b4b}
+body.dark .bep span{color:#9bd9c5}
+body.dark .bep b{color:#5fe0ad}
+body.dark .live{background:#123b31;color:#7ce2bd;border-color:#205b49}
+body.dark .num{display:none}
+.theme-btn{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #dce4f0;color:#34445f;padding:8px 11px;border-radius:10px;font-size:11px}
+body.dark .theme-btn{background:#202d43;border-color:#3a4963;color:#e8efff}
+.num{display:none}
+@media(max-width:720px){body{padding:18px 11px}.layout{grid-template-columns:1fr}.top{align-items:flex-start}.brand h1{font-size:20px}.card{padding:16px}.hero strong{font-size:27px}}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><div class="brand"><div class="logo">↗</div><div><h1>Stock Calculator</h1><p>Hitung modal, average down & floating P/L</p></div></div><div style="display:flex;align-items:center;gap:8px"><button class="theme-btn" id="themeToggle" type="button" aria-label="Aktifkan dark mode"><span id="themeIcon">☾</span><span id="themeLabel">Dark mode</span></button><span class="live">● MANUAL MODE</span></div></header>
+<div class="layout">
+<div>
+<section class="card"><h2><span class="num">01</span> Posisi pembelian awal</h2>
+<div class="grid"><div class="field"><label>Jumlah lot</label><input id="lot" type="number" min="0" step="1" value="100"></div><div class="field"><label>Average beli (Rp)</label><input id="avg" type="number" min="0" step="0.01" value="1000"></div></div>
+<div class="field"><label>Harga saham sekarang (Rp)</label><input id="price" type="number" min="0" step="0.01" value="950"></div>
+<div class="toggleline"><span>Simulasi average down</span><label class="switch"><input id="enableAdd" type="checkbox"><span class="slider"></span></label></div>
+<div id="addFields" class="addbox hidden"><div class="grid"><div class="field"><label>Tambahan lot</label><input id="addLot" type="number" min="0" step="1" value="50"></div><div class="field"><label>Harga beli tambahan (Rp)</label><input id="addPrice" type="number" min="0" step="0.01" value="900"></div></div></div>
+</section>
+<section class="card"><h2><span class="num">02</span> Pengaturan fee broker</h2>
+<div class="grid"><div class="field"><label>Fee beli (%)</label><input id="buyFee" type="number" min="0" max="99.99" step="0.01" value="0.15"></div><div class="field"><label>Fee jual (%)</label><input id="sellFee" type="number" min="0" max="99.99" step="0.01" value="0.25"></div></div>
+<div class="feehead"><small>Tarif awal Stockbit</small><small>Bisa diubah manual</small></div>
+<p class="note">Tarif default 0,15% untuk beli dan 0,25% untuk jual. Sesuaikan jika tarif akun Anda berbeda.</p>
+</section>
+<section class="card"><h2><span class="num">03</span> Simulasi harga jual</h2>
+<div class="field"><label>Target harga jual (Rp)</label><input id="target" type="number" min="0" step="0.01" value="1000"></div>
+<div class="targetresult"><div class="row"><span>Estimasi profit / loss bersih</span><b id="targetPnl">—</b></div><div class="row" style="margin-top:9px"><span>Return terhadap modal</span><b id="targetPct">—</b></div></div>
+</section>
+</div>
+<div>
+<section class="card"><h2><span class="num">04</span> Ringkasan posisi</h2>
+<div id="hero" class="hero"><small>FLOATING PROFIT / LOSS · SETELAH FEE</small><strong id="pnl">—</strong><span class="pct" id="pnlPct">—</span></div>
+<div class="summarygrid"><div class="metric"><span>Total kepemilikan</span><b id="totalLots">—</b></div><div class="metric"><span>Average akhir</span><b id="average">—</b></div><div class="metric"><span>Modal awal + fee</span><b id="initialTotal">—</b></div><div class="metric"><span>Modal average down + fee</span><b id="addTotal">—</b></div></div>
+<div class="sectionline"></div><div class="rows">
+<div class="row"><span>Total modal keseluruhan</span><b id="totalCost">—</b></div>
+<div class="row"><span>Average efektif + fee beli</span><b id="effectiveAverage">—</b></div>
+<div class="row"><span>Nilai pasar saat ini</span><b id="marketValue">—</b></div>
+<div class="row"><span>Estimasi fee jual</span><b id="sellFeeAmount">—</b></div>
+<div class="row"><span>Hasil jual bersih</span><b id="netSale">—</b></div>
+</div><div class="sectionline"></div>
+<div class="bep"><span>BREAK-EVEN POINT · HARGA JUAL</span><b id="bep">—</b></div>
+<p class="note">Average akhir adalah rata-rata harga transaksi sebelum fee. Floating P/L menghitung modal termasuk fee beli dan estimasi hasil penjualan setelah fee jual.</p>
+<div class="buttons"><button class="primary" id="reset">↻ Reset kalkulator</button><button class="secondary" id="example">Isi contoh</button></div>
+</section>
+</div></div>
+<div class="footer">1 lot = 100 lembar saham · Kalkulator estimasi, bukan konfirmasi transaksi broker.</div>
+</main>
+<script>
+const ids=["lot","avg","price","addLot","addPrice","buyFee","sellFee","target"];
+const el=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
+const money=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
+const val=id=>Math.max(0,Number(el[id].value)||0);
+const put=(id,x)=>document.getElementById(id).textContent=x;
+function calculate(){
+ const enabled=document.getElementById("enableAdd").checked;
+ document.getElementById("addFields").classList.toggle("hidden",!enabled);
+ const oldShares=val("lot")*100,addShares=enabled?val("addLot")*100:0,shares=oldShares+addShares;
+ const oldGross=oldShares*val("avg"),addGross=addShares*val("addPrice");
+ const br=val("buyFee")/100,sr=val("sellFee")/100;
+ const oldTotal=oldGross*(1+br),addTotal=addGross*(1+br),total=oldTotal+addTotal,gross=oldGross+addGross;
+ const average=shares?gross/shares:0,effective=shares?total/shares:0;
+ const market=shares*val("price"),fee=market*sr,net=market-fee,pnl=net-total,pct=total?pnl/total*100:0;
+ const bep=shares&&sr<1?total/(shares*(1-sr)):0;
+ const valid=shares>0&&val("avg")>0&&val("price")>0&&br<1&&sr<1&&(!enabled||(addShares>0&&val("addPrice")>0));
+ if(!valid){put("pnl","Periksa input");put("pnlPct","Data belum lengkap");return;}
+ put("pnl",money(pnl));put("pnlPct",(pnl>=0?"+":"")+pct.toFixed(2)+"%");
+ document.getElementById("hero").classList.toggle("loss",pnl<0);
+ put("totalLots",(shares/100).toLocaleString("id-ID")+" lot");put("average",money(average));
+ put("initialTotal",money(oldTotal));put("addTotal",money(addTotal));put("totalCost",money(total));put("effectiveAverage",money(effective));
+ put("marketValue",money(market));put("sellFeeAmount",money(fee));put("netSale",money(net));put("bep",money(bep));
+ const targetNet=shares*val("target")*(1-sr),targetPnl=targetNet-total;
+ const tp=document.getElementById("targetPnl");tp.textContent=money(targetPnl);tp.className=targetPnl>=0?"green":"red";
+ const tpc=document.getElementById("targetPct");tpc.textContent=(total?targetPnl/total*100:0).toFixed(2)+"%";tpc.className=targetPnl>=0?"green":"red";
+}
+ids.forEach(id=>el[id].addEventListener("input",calculate));
+document.getElementById("enableAdd").addEventListener("change",calculate);
+document.getElementById("reset").addEventListener("click",()=>{el.lot.value="0";el.avg.value="0";el.price.value="0";el.addLot.value="0";el.addPrice.value="0";el.buyFee.value="0.15";el.sellFee.value="0.25";el.target.value="0";document.getElementById("enableAdd").checked=false;calculate()});
+document.getElementById("example").addEventListener("click",()=>{el.lot.value="100";el.avg.value="1000";el.price.value="950";el.addLot.value="50";el.addPrice.value="900";el.buyFee.value="0.15";el.sellFee.value="0.25";el.target.value="1100";document.getElementById("enableAdd").checked=true;calculate()});
+const themeToggle=document.getElementById("themeToggle");
+themeToggle.addEventListener("click",()=>{
+ const dark=document.body.classList.toggle("dark");
+ document.getElementById("themeIcon").textContent=dark?"☀":"☾";
+ document.getElementById("themeLabel").textContent=dark?"Light mode":"Dark mode";
+ themeToggle.setAttribute("aria-label",dark?"Aktifkan light mode":"Aktifkan dark mode");
+});
+calculate();
+</script></body></html>
